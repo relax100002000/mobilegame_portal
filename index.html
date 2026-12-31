@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26306e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="手遊收藏">
 <title>Mobile Game Portal</title>
 <style>
   :root{--bg:#f3f4f8;--card:#fff;--text:#1d2130;--sub:#6b7085;--line:#e3e5ee;--accent:#4a5cff}
@@ -18,6 +23,8 @@
   .logo{display:flex;align-items:center;justify-content:center;height:150px;padding:20px;background:#fff;border-bottom:1px solid var(--line);text-decoration:none}
   .logo img{max-width:100%;max-height:110px;object-fit:contain}
   .logo .fallback{display:none;font-size:30px;font-weight:800;letter-spacing:2px;color:#fff;text-align:center}
+  .logo.noimg,.logo.dark{background:var(--fb)}
+  .logo.cover{padding:0}.logo.cover img{width:100%;height:100%;max-height:none;object-fit:cover}
   .logo.noimg img{display:none}.logo.noimg .fallback{display:block}
   .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
   .body h2{margin:0;font-size:18px}
@@ -26,6 +33,10 @@
   .links a{text-decoration:none;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--text)}
   .links a.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
   .links a:hover{filter:brightness(1.1)}
+  #install{margin-top:14px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+  [hidden]{display:none!important}
+  dialog{max-width:420px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);padding:20px 22px;line-height:1.6}
+  dialog h3{margin:0}dialog button{font:inherit;padding:7px 16px;border-radius:8px;border:0;background:var(--accent);color:#fff}
   footer{text-align:center;color:var(--sub);font-size:12px;padding:0 16px 32px}
   footer a{color:var(--sub)}
 </style>
@@ -34,11 +45,13 @@
 <header>
   <h1>Mobile Game Portal</h1>
   <p>手遊角色／道具持有紀錄一覽</p>
+  <button id="install" type="button" hidden>安裝 App</button>
 </header>
 <main>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#0d1b3d,#2b3f7a)" href="fgo/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#0d1b3d,#2b3f7a)" href="fgo/">
+      <img src="img/logo/fgo.png" alt="Fate/Grand Order" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">Fate/Grand Order</span>
     </a>
     <div class="body">
@@ -51,7 +64,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#1b1435,#4a3b8f)" href="hsr/">
+    <a class="logo dark" style="--fb:linear-gradient(135deg,#1b1435,#4a3b8f)" href="hsr/">
+      <img src="img/logo/hsr.png" alt="Honkai: Star Rail" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">Honkai: Star Rail</span>
     </a>
     <div class="body">
@@ -65,7 +79,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#128afa,#7fd3ff)" href="ba/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#128afa,#7fd3ff)" href="ba/">
+      <img src="img/logo/ba.png" alt="Blue Archive" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">Blue Archive</span>
     </a>
     <div class="body">
@@ -79,7 +94,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#0c2340,#2f6db5)" href="al/">
+    <a class="logo dark" style="--fb:linear-gradient(135deg,#0c2340,#2f6db5)" href="al/">
+      <img src="img/logo/al.png" alt="Azur Lane" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">Azur Lane</span>
     </a>
     <div class="body">
@@ -93,7 +109,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#3a1d0e,#b8862f)" href="cc/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#3a1d0e,#b8862f)" href="cc/">
+      <img src="img/logo/cc.webp" alt="Chain Chronicle" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">Chain Chronicle</span>
     </a>
     <div class="body">
@@ -107,7 +124,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#0f1b24,#3d6a7a)" href="ww/">
+    <a class="logo dark" style="--fb:linear-gradient(135deg,#0f1b24,#3d6a7a)" href="ww/">
+      <img src="img/logo/ww.png" style="height:96px" alt="Wuthering Waves" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">Wuthering Waves</span>
     </a>
     <div class="body">
@@ -121,7 +139,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#7a1f4a,#e88fb4)" href="fkg/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#7a1f4a,#e88fb4)" href="fkg/">
+      <img src="img/logo/fkg.png" alt="FLOWER KNIGHT GIRL" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">FLOWER KNIGHT GIRL</span>
     </a>
     <div class="body">
@@ -135,7 +154,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#1c2433,#e04848)" href="nikke/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#1c2433,#e04848)" href="nikke/">
+      <img src="img/logo/nikke.png" alt="NIKKE" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">NIKKE</span>
     </a>
     <div class="body">
@@ -149,7 +169,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#3a9a3a,#f2a6c8)" href="uma/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#3a9a3a,#f2a6c8)" href="uma/">
+      <img src="img/logo/uma.png" alt="ウマ娘" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">ウマ娘</span>
     </a>
     <div class="body">
@@ -164,7 +185,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#f07a2a,#f5c84a)" href="gakumas/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#f07a2a,#f5c84a)" href="gakumas/">
+      <img src="img/logo/gakumas.png" alt="学マス" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">学マス</span>
     </a>
     <div class="body">
@@ -179,7 +201,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#5a3a1e,#c9a46a)" href="bd1/">
+    <a class="logo cover" style="--fb:linear-gradient(135deg,#5a3a1e,#c9a46a)" href="bd1/">
+      <img src="img/logo/bd1.jpg" alt="BROWN DUST" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">BROWN DUST</span>
     </a>
     <div class="body">
@@ -193,7 +216,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#2b2140,#c98a3a)" href="bd2/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#2b2140,#c98a3a)" href="bd2/">
+      <img src="img/logo/bd2.png" alt="BROWN DUST 2" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">BROWN DUST 2</span>
     </a>
     <div class="body">
@@ -207,7 +231,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#1d2b5a,#c9a23a)" href="feh/">
+    <a class="logo" style="--fb:linear-gradient(135deg,#1d2b5a,#c9a23a)" href="feh/">
+      <img src="img/logo/feh.png" alt="FE HEROES" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">FE HEROES</span>
     </a>
     <div class="body">
@@ -221,7 +246,8 @@
   </section>
 
   <section class="card">
-    <a class="logo noimg" style="background:linear-gradient(135deg,#2a1d3a,#b0476a)" href="czn/">
+    <a class="logo dark" style="--fb:linear-gradient(135deg,#2a1d3a,#b0476a)" href="czn/">
+      <img src="https://static-pubcomm.onstove.com/live/czn/brand/images/zh-tw/ci.webp" alt="CHAOS ZERO NIGHTMARE" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
       <span class="fallback">CHAOS ZERO NIGHTMARE</span>
     </a>
     <div class="body">
@@ -234,7 +260,40 @@
     </div>
   </section>
 
+  <section class="card">
+    <a class="logo" style="--fb:linear-gradient(135deg,#7a3fd0,#f5a3c7)" href="pcr/">
+      <img src="img/logo/pcr.png" alt="Princess Connect! Re:Dive" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+      <span class="fallback">Princess Connect!</span>
+    </a>
+    <div class="body">
+      <h2>プリンセスコネクト！Re:Dive（日服）</h2>
+      <p class="desc">角色持有、星級（含★6 開花）＋RANK＋專用裝備、技能與專武說明、依站位的簡易 5 人隊</p>
+      <div class="links">
+        <a class="main" href="pcr/">收藏管理</a>
+        <a href="pcr/#team">組隊推薦</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 <footer>卡牌遊戲請見 <a href="https://relax100002000.github.io/deckeditor_portal/">Deck Builder Portal</a>。著作權屬各權利人所有。</footer>
+<dialog id="how"></dialog>
+<script>
+(() => {
+  const btn = document.getElementById('install'), box = document.getElementById('how');
+  if (location.protocol !== 'https:' || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
+  let ask = null; btn.hidden = false;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+  addEventListener('appinstalled', () => { btn.hidden = true; });
+  btn.onclick = () => {
+    if (ask) { const p = ask; ask = null; p.prompt(); return; }
+    const ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+    const st = ios ? ['用 Safari 開啟這一頁', '點「分享」按鈕', '選「加入主畫面」，再點「新增」'] : android ? ['用 Chrome 開啟這一頁', '點右上角「⋮」選單', '選「安裝應用程式」或「加到主畫面」'] : ['用 Chrome 或 Edge 開啟這一頁', '點網址列右側的「安裝」圖示'];
+    box.innerHTML = '<h3>安裝 App</h3><ol>' + st.map(x => '<li>' + x + '</li>').join('') + '</ol>' + (android ? '<p>如果顯示「已安裝」，但主畫面沒有這個 App，請先移除舊的 Card Search，重新整理這一頁再安裝。</p>' : '') + '<button type="button">知道了</button>';
+    box.querySelector('button').onclick = () => box.close(); box.showModal();
+  };
+})();
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

@@ -1,0 +1,54 @@
+{
+  "id": "/mobilegame_portal/",
+  "name": "Mobile Game Portal",
+  "short_name": "手遊收藏",
+  "description": "手遊角色／道具持有紀錄與組隊",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14161d",
+  "theme_color": "#26306e",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fate/Grand Order",
+      "short_name": "FGO",
+      "url": "./fgo/"
+    },
+    {
+      "name": "崩壞：星穹鐵道",
+      "short_name": "星鐵",
+      "url": "./hsr/"
+    },
+    {
+      "name": "ブルーアーカイブ",
+      "short_name": "ブルアカ",
+      "url": "./ba/"
+    },
+    {
+      "name": "鳴潮",
+      "short_name": "鳴潮",
+      "url": "./ww/"
+    }
+  ]
+}
